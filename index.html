@@ -1,0 +1,745 @@
+```html
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Birthday For My Love 💖</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Prompt',sans-serif;
+}
+
+body{
+  overflow-x:hidden;
+  background:linear-gradient(135deg,#ffd6e8,#fff1f7);
+  position:relative;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+  radial-gradient(circle at top right,rgba(255,255,255,.35),transparent 35%),
+  radial-gradient(circle at bottom left,rgba(255,255,255,.25),transparent 30%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ================= LOADING ================= */
+
+#loadingScreen{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#ff5f98,#ff9ac1);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:99999;
+  overflow:hidden;
+  transition:1s;
+}
+
+.loader-heart{
+  font-size:90px;
+  animation:heartbeat 1s infinite;
+  filter:drop-shadow(0 10px 20px rgba(0,0,0,.2));
+}
+
+.loading-text{
+  margin-top:20px;
+  font-size:1.5rem;
+  color:white;
+  letter-spacing:1px;
+}
+
+.loading-bar{
+  width:260px;
+  height:12px;
+  background:rgba(255,255,255,.3);
+  border-radius:30px;
+  overflow:hidden;
+  margin-top:25px;
+}
+
+.loading-fill{
+  width:0%;
+  height:100%;
+  background:white;
+  border-radius:30px;
+  animation:loading 4s linear forwards;
+}
+
+@keyframes loading{
+  to{
+    width:100%;
+  }
+}
+
+@keyframes heartbeat{
+  0%{transform:scale(1)}
+  25%{transform:scale(1.15)}
+  40%{transform:scale(1)}
+  60%{transform:scale(1.18)}
+  100%{transform:scale(1)}
+}
+
+/* ================= START ================= */
+
+#startScreen{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#ff76aa,#ff4f81);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+  z-index:9999;
+}
+
+#startScreen h1{
+  font-size:3rem;
+  margin-bottom:15px;
+  text-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.typing{
+  min-height:60px;
+  font-size:1.4rem;
+  font-weight:600;
+  text-align:center;
+  color:white;
+  margin-top:10px;
+  letter-spacing:2px;
+}
+
+#counter{
+  margin-bottom:25px;
+  font-size:1.3rem;
+}
+
+.balloon{
+  width:120px;
+  cursor:pointer;
+  animation:float 2s ease-in-out infinite;
+  transition:.2s;
+}
+
+.balloon:hover{
+  transform:scale(1.1);
+}
+
+@keyframes float{
+  0%,100%{
+    transform:translateY(0px);
+  }
+  50%{
+    transform:translateY(-18px);
+  }
+}
+
+/* ================= MAIN ================= */
+
+#mainContent{
+  display:none;
+  padding:40px 20px 120px;
+  min-height:100vh;
+  position:relative;
+  animation:fadeIn 1.2s ease;
+}
+
+.container{
+  max-width:1100px;
+  margin:auto;
+  position:relative;
+  z-index:2;
+}
+
+.title{
+  text-align:center;
+  font-size:3.3rem;
+  color:#ff3d7a;
+  margin-bottom:10px;
+}
+
+.subtitle{
+  text-align:center;
+  color:#ff5f93;
+  margin-bottom:40px;
+  font-size:1.1rem;
+}
+
+/* music */
+
+.music-box{
+  text-align:center;
+  margin-bottom:35px;
+}
+
+audio{
+  width:100%;
+  max-width:400px;
+}
+
+/* gallery */
+
+.gallery{
+  display:flex;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  gap:22px;
+  padding-bottom:10px;
+}
+
+.gallery::-webkit-scrollbar{
+  height:8px;
+}
+
+.gallery::-webkit-scrollbar-thumb{
+  background:#ff7fa8;
+  border-radius:20px;
+}
+
+.photo{
+  background:white;
+  padding:10px;
+  border-radius:25px;
+  box-shadow:0 12px 30px rgba(0,0,0,.12);
+  transition:.35s;
+  min-width:280px;
+  scroll-snap-align:center;
+  flex-shrink:0;
+}
+
+.photo:hover{
+  transform:translateY(-8px) rotate(-1deg);
+}
+
+.photo img{
+  width:100%;
+  height:500px;
+  object-fit:cover;
+  border-radius:18px;
+  aspect-ratio:9/16;
+}
+
+/* video */
+
+.video-box{
+  margin-top:50px;
+  background:white;
+  padding:20px;
+  border-radius:25px;
+  box-shadow:0 12px 30px rgba(0,0,0,.12);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+video{
+  width:100%;
+  max-width:420px;
+  aspect-ratio:9/16;
+  object-fit:cover;
+  border-radius:18px;
+  display:block;
+  margin:auto;
+  background:black;
+}
+
+/* message */
+
+.message{
+  margin-top:45px;
+  background:rgba(255,255,255,.8);
+  padding:35px;
+  border-radius:30px;
+  color:#ff4f81;
+  line-height:2;
+  font-size:1.15rem;
+  text-align:center;
+  box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+
+/* floating hearts */
+
+.heart{
+  position:fixed;
+  bottom:-20px;
+  animation:rise linear forwards;
+  pointer-events:none;
+  z-index:1;
+}
+
+@keyframes rise{
+  to{
+    transform:translateY(-110vh);
+    opacity:0;
+  }
+}
+
+/* sparkle */
+
+.sparkle{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  opacity:.7;
+  animation:sparkle 3s linear infinite;
+}
+
+@keyframes sparkle{
+  0%{
+    transform:translateY(0) scale(0);
+    opacity:0;
+  }
+
+  50%{
+    opacity:1;
+    transform:scale(1);
+  }
+
+  100%{
+    transform:translateY(-100px) scale(0);
+    opacity:0;
+  }
+}
+
+/* fireworks */
+
+.firework{
+  position:fixed;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:99999;
+  animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+  0%{
+    transform:scale(0);
+    opacity:1;
+  }
+
+  100%{
+    transform:scale(15);
+    opacity:0;
+  }
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@media(max-width:768px){
+
+  .title{
+    font-size:2.4rem;
+  }
+
+  #startScreen h1{
+    font-size:2rem;
+  }
+
+  .photo{
+    min-width:85%;
+  }
+
+  .photo img{
+    height:420px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= LOADING ================= -->
+
+<div id="loadingScreen">
+
+  <div class="loader-heart">💖</div>
+
+  <div class="loading-text">
+    กำลังโหลดความรัก...
+  </div>
+
+  <div class="loading-bar">
+    <div class="loading-fill"></div>
+  </div>
+
+</div>
+
+<!-- ================= START ================= -->
+
+<section id="startScreen">
+
+  <h1>🎈 คลิกลูกโป่ง 26 ครั้ง 🎈</h1>
+
+  <div class="typing" id="typingText"></div>
+
+  <div id="counter">0 / 26</div>
+
+  <img
+    class="balloon"
+    id="balloonBtn"
+    src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png"
+  >
+
+</section>
+
+<!-- ================= MAIN ================= -->
+
+<section id="mainContent">
+
+  <div class="container">
+
+    <h1 class="title">
+      Happy Birthday My Love 💖
+    </h1>
+
+    <p class="subtitle">
+      ขอบคุณที่เข้ามาเป็นรอยยิ้มในทุกวันของเค้านะ ✨
+    </p>
+
+    <!-- MUSIC -->
+    <div class="music-box">
+      <audio id="bgMusic" controls autoplay loop muted playsinline>
+        <source src="your-music.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+
+    <!-- GALLERY -->
+    <div class="gallery">
+
+      <div class="photo">
+        <img src="photo1.jpg">
+      </div>
+
+      <div class="photo">
+        <img src="photo2.jpg">
+      </div>
+
+      <div class="photo">
+        <img src="photo3.jpg">
+      </div>
+
+      <div class="photo">
+        <img src="photo4.jpg">
+      </div>
+
+      <div class="photo">
+        <img src="photo5.jpg">
+      </div>
+
+    </div>
+
+    <!-- VIDEO -->
+    <div class="video-box">
+      <video controls>
+        <source src="memory-video.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <!-- MESSAGE -->
+    <div class="message">
+
+      สุขสันต์วันเกิดนะคนเก่ง 💕
+
+      <br><br>
+
+     	สุขสันต์วันเกิดนะที่รัก 🎂💖
+	วันนี้เธออายุครบ 26 ปีแล้วนะ เค้าอยากบอกว่าเค้าดีใจมาก ๆ ที่ได้มีเธออยู่ในชีวิต ขอบคุณสำหรับทุกช่วงเวลาที่เราได้เดินผ่านมาด้วยกัน ไม่ว่าจะเป็นวันที่มีความสุข วันที่เหนื่อย วันที่ท้อ หรือวันที่ธรรมดาแค่ไหน แค่มีเธออยู่ข้าง ๆ ทุกอย่างก็ดูอบอุ่นขึ้นเสมอเลย
+
+	ตลอดเวลาที่คบกันมา เธอเป็นทั้งรอยยิ้ม ความสบายใจ และเป็นคนสำคัญที่สุดของเค้า ขอบคุณที่คอยเข้าใจ ดูแล และอยู่ข้างกันมาตลอดนะ บางครั้งเราอาจมีงอแงกันบ้าง ทะเลาะกันบ้าง แต่สุดท้ายเค้าก็ยังเลือกเธอทุกครั้ง และจะเลือกแบบนี้ไปเรื่อย ๆ เลย 🤍
+	อายุ 26 ปีแล้ว ขอให้ปีนี้เป็นปีที่ใจดีกับเธอมาก ๆ ขอให้เธอมีความสุขในทุกวัน ได้ทำในสิ่งที่รัก ประสบความสำเร็จในทุกเรื่องที่ตั้งใจ สุขภาพแข็งแรง ยิ้มเยอะ ๆ และขอให้เรื่องไม่ดีทั้งหลายผ่านไปเร็ว ๆ เค้าอยากเห็นเธอมีความสุขที่สุดในทุกวันจริง ๆ
+	
+	สุดท้ายนี้ เค้าอยากให้เธอรู้ไว้นะว่า “เธอเก่งมากแล้ว” และไม่ว่าจะเกิดอะไรขึ้น เค้าจะยังอยู่ตรงนี้ อยู่ข้าง ๆ คอยจับมือและเดินไปกับเธอเสมอ ขอบคุณที่เกิดมานะคนเก่งของเค้า 💖
+	Happy 26th Birthday 🎉
+	รักเธอมากขึ้นทุกวันเลยนะ
+
+      <br><br>
+
+      ขอบคุณที่อยู่ข้างกันมาตลอดนะ 🤍
+
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+
+/* ================= LOADING ================= */
+
+window.addEventListener("load", () => {
+
+  setTimeout(() => {
+
+    const loading = document.getElementById("loadingScreen");
+
+    loading.style.opacity = "0";
+
+    setTimeout(() => {
+
+      loading.style.display = "none";
+
+      document.getElementById("startScreen").style.display = "flex";
+
+      typeText();
+
+      autoPlayMusic();
+
+    },800);
+
+  },2500);
+
+});
+
+/* ================= TYPING ================= */
+
+const text = "HAPPY BIRTHDAY SWEETHEART 💖";
+
+let i = 0;
+
+function typeText(){
+
+  const target = document.getElementById("typingText");
+
+  const interval = setInterval(() => {
+
+    target.innerHTML += text.charAt(i);
+
+    i++;
+
+    if(i >= text.length){
+      clearInterval(interval);
+    }
+
+  },90);
+
+}
+
+/* ================= BALLOON ================= */
+
+let count = 0;
+
+const balloon = document.getElementById("balloonBtn");
+const counter = document.getElementById("counter");
+
+balloon.addEventListener("click", () => {
+
+  count++;
+
+  counter.innerHTML = `${count} / 26`;
+
+  balloon.style.transform = "scale(.88)";
+
+  setTimeout(() => {
+    balloon.style.transform = "scale(1)";
+  },100);
+
+  createMiniHeart();
+
+  if(count >= 26){
+
+    launchFireworks();
+
+    setTimeout(() => {
+
+      document.getElementById("startScreen").style.display = "none";
+
+      document.getElementById("mainContent").style.display = "block";
+
+    },1500);
+
+  }
+
+});
+
+/* ================= HEART ================= */
+
+function createHeart(){
+
+  const heart = document.createElement("div");
+
+  heart.classList.add("heart");
+
+  heart.innerHTML = "💖";
+
+  heart.style.left = Math.random() * 100 + "vw";
+
+  heart.style.fontSize = (20 + Math.random()*30) + "px";
+
+  heart.style.animationDuration = (4 + Math.random()*4) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  },8000);
+
+}
+
+setInterval(createHeart,250);
+
+/* ================= MINI HEART ================= */
+
+function createMiniHeart(){
+
+  const mini = document.createElement("div");
+
+  mini.innerHTML = "💗";
+
+  mini.style.position = "fixed";
+  mini.style.left = (window.innerWidth / 2) + "px";
+  mini.style.top = "55%";
+  mini.style.fontSize = "30px";
+  mini.style.zIndex = "9999";
+  mini.style.animation = "rise 2s linear forwards";
+
+  document.body.appendChild(mini);
+
+  setTimeout(() => {
+    mini.remove();
+  },2000);
+
+}
+
+/* ================= SPARKLE ================= */
+
+function createSparkle(){
+
+  const sparkle = document.createElement("div");
+
+  sparkle.classList.add("sparkle");
+
+  sparkle.style.left = Math.random() * 100 + "vw";
+  sparkle.style.top = Math.random() * 100 + "vh";
+  sparkle.style.animationDuration = (2 + Math.random()*3) + "s";
+
+  document.body.appendChild(sparkle);
+
+  setTimeout(() => {
+    sparkle.remove();
+  },4000);
+
+}
+
+setInterval(createSparkle,300);
+
+/* ================= FIREWORKS ================= */
+
+function launchFireworks(){
+
+  for(let i = 0; i < 40; i++){
+
+    const firework = document.createElement("div");
+
+    firework.classList.add("firework");
+
+    firework.style.left = Math.random() * 100 + "vw";
+    firework.style.top = Math.random() * 100 + "vh";
+
+    firework.style.background = `hsl(${Math.random()*360},100%,70%)`;
+
+    document.body.appendChild(firework);
+
+    setTimeout(() => {
+      firework.remove();
+    },1000);
+
+  }
+
+}
+
+/* ================= AUTO SLIDE ================= */
+
+const gallery = document.querySelector(".gallery");
+
+let currentIndex = 0;
+
+function autoSlideGallery(){
+
+  if(!gallery) return;
+
+  const photos = document.querySelectorAll(".photo");
+
+  if(photos.length === 0) return;
+
+  currentIndex++;
+
+  if(currentIndex >= photos.length){
+    currentIndex = 0;
+  }
+
+  const targetPhoto = photos[currentIndex];
+
+  gallery.scrollTo({
+    left: targetPhoto.offsetLeft - 10,
+    behavior: "smooth"
+  });
+
+}
+
+setInterval(autoSlideGallery,2500);
+
+/* ================= AUTO PLAY MUSIC ================= */
+
+function autoPlayMusic(){
+
+  const music = document.getElementById("bgMusic");
+
+  if(!music) return;
+
+  music.play().then(() => {
+
+    music.muted = false;
+
+  }).catch(() => {
+
+    document.body.addEventListener("click", () => {
+
+      music.muted = false;
+
+      music.play();
+
+    }, { once:true });
+
+  });
+
+}
+
+</script>
+
+</body>
+</html>
+```
